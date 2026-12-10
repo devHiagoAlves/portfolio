@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe Studio</title>
+<link rel="stylesheet" href="styles.css">
+<style id="wfStyles">
+/* ===== blocos de wireframe (este CSS também vai no HTML exportado) ===== */
+.wf-el{position:absolute;box-sizing:border-box;overflow:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0f172a}
+.wf-el.hidden{display:none}
+.wf-el.locked{cursor:not-allowed}
+.wf-page{position:relative;overflow:hidden}
+
+.wf-label{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0 12px;overflow:hidden;white-space:nowrap}
+.wf-txt{display:flex;align-items:center;width:100%;height:100%;overflow:hidden}
+.wf-body{width:100%;height:100%;overflow:hidden;white-space:pre-wrap;word-break:break-word}
+.wf-bar{display:block;height:8px;border-radius:4px;background:#e2e8f0}
+.wf-bar.d{background:#cbd5e1}
+.wf-bar.lt{background:rgba(255,255,255,.22)}
+
+/* navbar */
+.wf-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 22px}
+.wf-brand{display:flex;align-items:center;gap:10px}
+.wf-mark{width:26px;height:26px;border-radius:8px;background:#0f172a;flex:0 0 auto}
+.wf-links{display:flex;gap:22px;font-size:13px;color:#475569;white-space:nowrap;overflow:hidden}
+.wf-nav-btn{width:104px;height:36px;border-radius:9px;background:#0f172a;flex:0 0 auto}
+
+/* hero */
+.wf-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:100%;padding:28px;text-align:center}
+.wf-hero h1{margin:0;max-width:74%;line-height:1.12;letter-spacing:-.02em}
+.wf-hero p{margin:0;max-width:56%;font-size:14px;line-height:1.5;color:#64748b}
+.wf-eyebrow{width:120px;height:22px;border-radius:999px;background:#eef2ff;border:1px solid #e0e7ff}
+.wf-ctas{display:flex;gap:10px;margin-top:8px}
+.wf-cta{width:132px;height:42px;border-radius:9px;background:#0f172a}
+.wf-cta.ghost{width:118px;background:#fff;border:1px solid #cbd5e1}
+
+/* section */
+.wf-sec{position:relative;height:100%;border:1.5px dashed #cbd5e1;border-radius:10px}
+.wf-sec span{position:absolute;top:-9px;left:14px;padding:0 6px;background:#fff;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8}
+
+/* footer */
+.wf-foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:26px;height:100%;padding:28px}
+.wf-fcol{display:flex;flex-direction:column;gap:9px;min-width:0}
+.wf-foot .wf-bar{background:#334155}
+.wf-foot .wf-bar.d{background:#475569}
+.wf-foot .wf-mark{background:#6366f1}
+
+/* divisor */
+.wf-hr{width:100%;height:1.5px;background:#cbd5e1;margin-top:0}
+.wf-hr-wrap{display:flex;align-items:center;height:100%}
+
+/* imagem / vídeo / mapa */
+.wf-ph{position:relative;width:100%;height:100%}
+.wf-ph svg{position:absolute;inset:0;width:100%;height:100%}
+.wf-ph line{stroke:#cbd5e1;stroke-width:1;vector-effect:non-scaling-stroke}
+.wf-ph .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:3px 9px;border-radius:6px;background:#fff;border:1px solid #e2e8f0;font-size:11px;font-weight:500;color:#94a3b8;white-space:nowrap}
+.wf-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:999px;background:#fff;border:1px solid #cbd5e1;display:grid;place-items:center}
+.wf-play::after{content:"";margin-left:3px;border-left:12px solid #64748b;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.wf-map{position:relative;width:100%;height:100%;background-image:linear-gradient(to right,rgba(100,116,139,.16) 1px,transparent 1px),linear-gradient(to bottom,rgba(100,116,139,.16) 1px,transparent 1px);background-size:26px 26px}
+.wf-pin{position:absolute;left:50%;top:46%;width:20px;height:20px;border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);background:#6366f1;border:3px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.25)}
+
+/* card */
+.wf-card-in{display:flex;flex-direction:column;height:100%;width:100%}
+.wf-thumb{position:relative;flex:1;min-height:0}
+.wf-thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.wf-thumb line{stroke:#cbd5e1;stroke-width:1;vector-effect:non-scaling-stroke}
+.wf-card-txt{display:flex;flex-direction:column;gap:7px;padding:14px;flex:0 0 auto}
+.wf-mini{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;min-width:0}
+.wf-mini .wf-card-txt{padding:10px;gap:6px}
+.wf-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;height:100%}
+
+/* formulário */
+.wf-fieldgrp{display:flex;flex-direction:column;gap:8px;height:100%}
+.wf-lab{height:8px;width:42%;border-radius:4px;background:#cbd5e1}
+.wf-input{flex:1;min-height:30px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;display:flex;align-items:center;padding:0 12px}
+.wf-input.tall{align-items:flex-start;padding:10px 12px;flex-direction:column;gap:8px;min-height:0}
+.wf-select{justify-content:space-between}
+.wf-select i{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #94a3b8}
+.wf-form{display:flex;flex-direction:column;gap:11px;height:100%;padding:20px}
+.wf-form .wf-input{flex:0 0 38px;min-height:38px}
+.wf-submit{height:38px;border-radius:8px;background:#0f172a;margin-top:2px}
+.wf-check{display:flex;align-items:center;gap:10px;height:100%}
+.wf-box{width:18px;height:18px;border:1.5px solid #94a3b8;border-radius:4px;flex:0 0 auto;background:#fff}
+
+/* lista / sidebar */
+.wf-list{display:flex;flex-direction:column;justify-content:center;gap:13px;height:100%;padding:6px 2px}
+.wf-li{display:flex;align-items:center;gap:10px}
+.wf-tick{width:16px;height:16px;border-radius:999px;background:#dbeafe;flex:0 0 auto;border:1px solid #bfdbfe}
+.wf-side{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 12px}
+.wf-side-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px}
+.wf-side-row.active{background:#eef2ff}
+.wf-side-row i{width:14px;height:14px;border-radius:4px;background:#cbd5e1;flex:0 0 auto}
+.wf-side-row.active i{background:#6366f1}
+
+/* tabela / gráfico */
+.wf-table{display:flex;flex-direction:column;height:100%}
+.wf-tr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:center;padding:0 14px;flex:1;border-bottom:1px solid #eef2f7}
+.wf-tr:last-child{border-bottom:0}
+.wf-tr span{height:8px;border-radius:4px;background:#e2e8f0}
+.wf-tr.head{background:#f8fafc}
+.wf-tr.head span{background:#cbd5e1;height:9px}
+.wf-chart{display:flex;flex-direction:column;height:100%;padding:18px 18px 14px}
+.wf-bars{flex:1;display:flex;align-items:flex-end;gap:12px}
+.wf-bars i{flex:1;border-radius:5px 5px 0 0;background:#c7d2fe}
+.wf-bars i:nth-child(2n){background:#a5b4fc}
+.wf-axis{height:1.5px;background:#e2e8f0;margin-top:8px}
+
+/* ícone / avatar */
+.wf-icn{display:grid;place-items:center;width:100%;height:100%}
+.wf-icn::after{content:"";width:52%;height:52%;border:2px solid #94a3b8;border-radius:999px}
+.wf-ava{position:relative;width:100%;height:100%;overflow:hidden;background:#e2e8f0}
+.wf-ava::before{content:"";position:absolute;left:50%;top:24%;width:34%;height:34%;border-radius:999px;background:#94a3b8;transform:translateX(-50%)}
+.wf-ava::after{content:"";position:absolute;left:50%;bottom:-4%;width:62%;height:40%;border-radius:999px 999px 0 0;background:#94a3b8;transform:translateX(-50%)}
+
+/* adaptação automática dos blocos em telas estreitas */
+.wf-el{container-type:inline-size}
+@container (max-width:700px){
+  .wf-links{display:none}
+  .wf-nav{padding:0 16px;gap:10px}
+  .wf-hero{padding:18px}
+  .wf-hero h1{font-size:28px !important;max-width:92%}
+  .wf-cards{grid-template-columns:1fr 1fr;gap:10px}
+  .wf-foot{grid-template-columns:1fr 1fr;gap:14px;padding:18px}
+  .wf-foot .wf-fcol:nth-child(4){display:none}
+  .wf-tr{grid-template-columns:repeat(2,1fr);gap:10px}
+}
+@container (max-width:430px){
+  .wf-cards{grid-template-columns:1fr;gap:10px}
+  .wf-hero h1{font-size:24px !important}
+  .wf-hero p{font-size:12px;max-width:82%}
+  .wf-cta{width:104px;height:38px}
+  .wf-cta.ghost{width:96px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo"><span class="mark">▦</span> Wireframe Studio</div>
+  <input class="docname" id="docName" value="Sem título" spellcheck="false" aria-label="Nome do projeto">
+
+  <div class="spacer"></div>
+
+  <div class="tools">
+    <button class="btn icon ghost" id="undoBtn" data-ico="undo" title="Desfazer (Ctrl+Z)"></button>
+    <button class="btn icon ghost" id="redoBtn" data-ico="redo" title="Refazer (Ctrl+Shift+Z)"></button>
+  </div>
+
+  <div class="seg" id="deviceSeg" aria-label="Tamanho da tela">
+    <button data-device="desktop" class="on">Desktop</button>
+    <button data-device="tablet">Tablet</button>
+    <button data-device="mobile">Mobile</button>
+  </div>
+
+  <div class="tools zoomtools">
+    <button class="btn icon ghost" id="zoomOut" data-ico="minus" title="Diminuir zoom"></button>
+    <button class="btn ghost zlabel" id="zoomLabel" title="Ajustar à tela">100%</button>
+    <button class="btn icon ghost" id="zoomIn" data-ico="plus" title="Aumentar zoom"></button>
+    <button class="btn icon ghost" id="fitBtn" data-ico="fit" title="Ajustar à tela"></button>
+  </div>
+
+  <div class="tools" style="position:relative">
+    <button class="btn primary" id="exportBtn">Baixar <span class="chev">▾</span></button>
+    <div class="menu" id="exportMenu" hidden>
+      <button data-exp="png"><b>PNG</b><small>Imagem do wireframe</small></button>
+      <button data-exp="html"><b>HTML</b><small>Página estática editável</small></button>
+      <button data-exp="json"><b>JSON</b><small>Projeto para continuar depois</small></button>
+      <hr>
+      <button data-exp="import"><b>Importar JSON</b><small>Abrir um projeto salvo</small></button>
+      <button data-exp="new"><b>Novo wireframe</b><small>Começar do zero</small></button>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="side">
+    <div class="side-sec blocks">
+      <div class="ptitle">Blocos</div>
+      <div id="palette"></div>
+    </div>
+    <div class="side-sec layers-sec">
+      <div class="ptitle">Camadas</div>
+      <div id="layers"></div>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="stage-scroll" id="stageScroll">
+      <div class="stage-inner">
+        <div class="artboard-wrap" id="artboardWrap">
+          <div class="artboard" id="artboard">
+            <div id="selLayer" hidden>
+              <span class="h" data-dir="nw"></span>
+              <span class="h" data-dir="n"></span>
+              <span class="h" data-dir="ne"></span>
+              <span class="h" data-dir="e"></span>
+              <span class="h" data-dir="se"></span>
+              <span class="h" data-dir="s"></span>
+              <span class="h" data-dir="sw"></span>
+              <span class="h" data-dir="w"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stage-foot">
+      <span class="hint"><b>Dica:</b> arraste para mover, use as alças para redimensionar. Segure <kbd>Alt</kbd> para soltar o snap.</span>
+      <span class="spacer"></span>
+      <button class="chip" id="gridChip" data-ico="grid">Grade</button>
+      <button class="chip" id="snapChip" data-ico="magnet">Snap</button>
+    </div>
+  </main>
+
+  <aside class="insp" id="inspector"></aside>
+</div>
+
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+<div class="toast" id="toast" hidden></div>
+
+<script src="render.js"></script>
+<script src="app.js"></script>
+<script src="app2.js"></script>
+</body>
+</html>
