@@ -1,22 +1,19 @@
-# pastas de outros projetos (cada um com seu próprio repo)
-mentor-bot/
-wireframe-studio/
-
-# arquivos de planejamento locais (não publicar no portfolio)
-00-PLANO.md
-01-METODO-ACELERADO.md
-02-DEPLOY-CLOUDFLARE.md
-03-VSCODE-HACKER.md
-
-# projetos com repo próprio (evita repo aninhado)
-projetos/
-
-# backups locais
+# backups e rascunhos locais (não sobem pro GitHub)
 backup/
 
-# ambiente e editor
+# editor e sistema
 .vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# python
 __pycache__/
 *.pyc
 venv/
 .venv/
+
+# logs
+*.log
