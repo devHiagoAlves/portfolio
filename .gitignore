@@ -1,0 +1,19 @@
+# pastas de outros projetos (cada um com seu próprio repo)
+mentor-bot/
+wireframe-studio/
+
+# arquivos de planejamento locais (não publicar no portfolio)
+00-PLANO.md
+01-METODO-ACELERADO.md
+02-DEPLOY-CLOUDFLARE.md
+03-VSCODE-HACKER.md
+
+# projetos com repo próprio (evita repo aninhado)
+portfolio/projetos/
+
+# ambiente e editor
+.vscode/
+__pycache__/
+*.pyc
+venv/
+.venv/
