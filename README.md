@@ -15,19 +15,15 @@ npx serve .
 ## Estrutura
 
 ```
-portfolio/
 ├── index.html          # página principal
 ├── css/
 │   └── style.css       # estilos (variáveis em :root)
 ├── js/
-│   └── script.js       # galeria / lightbox
+│   └── script.js       # galeria / lightbox + terminal
 ├── assets/
 │   └── img/            # fotos e certificados
-│       ├── hiago_perfil.png
-│       ├── cert1.jpg
-│       ├── cert2.jpg
-│       └── cert3.jpg
 ├── backup/             # arquivos antigos (ignorado no git)
+├── projetos/           # projetos com repo próprio (ignorado no git)
 └── README.md
 ```
 
